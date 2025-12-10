@@ -1,0 +1,64 @@
+{% extends '@MauticCore/Default/content.html.twig' %}
+
+{% block headerTitle %}
+    Coupon CSV Import
+{% endblock %}
+
+{% block content %}
+    <div class="row">
+        <div class="col-md-8">
+            <div class="panel panel-default">
+
+                <div class="panel-heading">
+                    <h3 class="panel-title">Upload CSV file</h3>
+                </div>
+
+                <div class="panel-body" style="padding: 30px;">
+
+                    {{ form_start(form, {'attr': {'class': 'form-inline', 'enctype': 'multipart/form-data'}}) }}
+
+                    <div class="form-group" style="margin-right: 10px;">
+                        {{ form_widget(form.csv_file, {'attr': {'class': 'form-control'}}) }}
+                    </div>
+
+                    <button type="submit" class="btn btn-success">
+                        <i class="fa fa-upload"></i> Start import
+                    </button>
+
+                    {{ form_end(form) }}
+
+                </div>
+
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="panel panel-info">
+
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <i class="fa fa-info-circle"></i> Instructions (CSV structure)
+                    </h3>
+                </div>
+                
+                <div class="panel-body">
+                    <p>The CSV file must have a header.</p>
+                    <p><strong>Expected column names:</strong></p>
+                    <ul>
+                        <li><strong>coupon</strong> (Required)</li>
+                        <li><strong>category</strong> (Required)</li>
+                        <li><strong>defaulttext</strong> (Optional)</li>
+                        <li><strong>qr_code</strong> (Optional)</li>
+                    </ul>
+                    <hr>
+                    <p><strong>Example:</strong></p>
+                    <pre>coupon;category;defaulttext
+SAVE20;Pflege;20% Rabatt
+XMAS2024;Sommerevent;15% Sommerevent</pre>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
