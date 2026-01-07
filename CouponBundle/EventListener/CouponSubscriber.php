@@ -227,8 +227,6 @@ class CouponSubscriber implements EventSubscriberInterface
                     "leadData"  => $leadData
                 ];
 
-                $this->sendWebhook($data);
-
                 $event->setResult(false);
                 return false;
 
